@@ -31,6 +31,17 @@
 // a quien esta en el agua o bajo la lluvia, asi que el cielo y el agua se miran
 // sobre el objetivo, no sobre uno mismo.
 
+enum P9Rotation {
+    P9_ROT_NONE, P9_ROT_SILENT, P9_ROT_STRAFE, P9_ROT_FRONTSTRAFE,
+    P9_ROT_AIRHVH, P9_ROT_ADAPTIVE, P9_ROT_APEX, P9_ROT_SPECTRE,
+    P9_ROT_AEGIS, P9_ROT_RAGNAROK, P9_ROT_FENRIR, P9_ROT_ECLIPSE,
+    P9_ROT_COUNT
+};
+static const char* const kP9RotNames[P9_ROT_COUNT] = {
+    "None", "Silent", "Strafe", "FrontStrafe", "AirHvH Pro", "Adaptive",
+    "Apex", "Spectre", "Aegis", "Ragnarok", "Fenrir", "Eclipse"
+};
+
 #if defined(__aarch64__)
 #include <deque>
 
@@ -41,15 +52,6 @@ namespace P9 {
 	static const int kDimHasWeather = 0xE0; // Dimension: byte "tiene clima" (el Nether y el End no)
 	static const int kWeatherRain = 0x38;   // Weather: nivel de lluvia actual
 }
-
-enum P9Rotation {
-	P9_ROT_NONE, P9_ROT_SILENT, P9_ROT_STRAFE, P9_ROT_FRONTSTRAFE, P9_ROT_AIRHVH, P9_ROT_ADAPTIVE,
-	P9_ROT_APEX, P9_ROT_SPECTRE, P9_ROT_AEGIS, P9_ROT_RAGNAROK, P9_ROT_FENRIR, P9_ROT_ECLIPSE, P9_ROT_COUNT
-};
-static const char* const kP9RotNames[P9_ROT_COUNT] = {
-	"None", "Silent", "Strafe", "FrontStrafe", "AirHvH Pro", "Adaptive", "Apex", "Spectre", "Aegis",
-	"Ragnarok", "Fenrir", "Eclipse",
-};
 
 // ---------------------------------------------------------------------------
 // Arma, tridente y clima (tambien los usa GatoAuraX)

@@ -35,6 +35,26 @@
 // ABIs cada funcion de esta capa queda en no-op con la misma firma, y cada
 // modulo lleva su propio no-op, asi que main.cpp no guarda diferencias.
 
+// Bloques: helpers compartidos por todos los ABIs.
+static bool AcBlockIs(Block* block, const char* id) {
+    if (!block) return false;
+    BlockType* type = block->getBlockTypeClassCustom();
+    if (!type) return false;
+    const std::string& name = *(const std::string*)((char*)type + 8);
+    size_t cut = name.find_last_of(".:");
+    return strcmp(name.c_str() + (cut == std::string::npos ? 0 : cut + 1), id) == 0;
+}
+static bool AcIsAir(Block* block) { return !block || block->isAir(); }
+static Block* AcBlockAt(BlockSource* region, const vec3_ti& pos) {
+    return region ? region->getBlock(pos) : nullptr;
+}
+static Block* AcBlockAt(BlockSource* region, int x, int y, int z) {
+    vec3_ti p = {x, y, z};
+    return AcBlockAt(region, p);
+}
+static bool AcIsObsidian(Block* block) { return AcBlockIs(block, "obsidian"); }
+static bool AcIsBedrock(Block* block) { return AcBlockIs(block, "bedrock"); }
+
 #if defined(__aarch64__)
 #include <unordered_map>
 #include <algorithm>
@@ -138,27 +158,6 @@ static bool AcIsCrystal(Actor* a) {
 // fallaba con SSO y ningun bloque salia como base.)
 // Se compara el nombre exacto tras el ultimo '.' o ':' para que
 // "crying_obsidian" no cuente como obsidiana.
-static bool AcBlockIs(Block* block, const char* id) {
-	if (!block) return false;
-	BlockType* type = block->getBlockTypeClassCustom();
-	if (!type) return false;
-	const std::string& name = *(const std::string*)((char*)type + 8);
-	size_t cut = name.find_last_of(".:");
-	return strcmp(name.c_str() + (cut == std::string::npos ? 0 : cut + 1), id) == 0;
-}
-
-static bool AcIsAir(Block* block) { return !block || block->isAir(); }
-
-static Block* AcBlockAt(BlockSource* region, const vec3_ti& pos) {
-	return region ? region->getBlock(pos) : nullptr;
-}
-static Block* AcBlockAt(BlockSource* region, int x, int y, int z) {
-	vec3_ti p = {x, y, z};
-	return AcBlockAt(region, p);
-}
-
-static bool AcIsObsidian(Block* block) { return AcBlockIs(block, "obsidian"); }
-static bool AcIsBedrock(Block* block)  { return AcBlockIs(block, "bedrock"); }
 static bool AcIsBase(Block* block)     { return AcIsObsidian(block) || AcIsBedrock(block); }
 
 // ---------------------------------------------------------------------------
